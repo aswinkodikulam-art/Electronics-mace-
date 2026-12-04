@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electronics Engineering Workshop - 132 Questions Mock Test</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #3b82f6;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --correct-bg: #dcfce7;
+    --correct-border: #16a34a;
+    --correct-text: #14532d;
+    --wrong-bg: #fee2e2;
+    --wrong-border: #dc2626;
+    --wrong-text: #7f1d1d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 80px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: #fff;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  header h1 { font-size: 1.35rem; margin-bottom: 4px; }
+  header p { font-size: 0.85rem; color: #cbd5e1; }
+
+  .sticky-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .stats {
+    display: flex;
+    gap: 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .stat-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #e2e8f0;
+  }
+  .stat-badge.score { background: #dbeafe; color: #1e40af; }
+  .stat-badge.correct { background: #dcfce7; color: #166534; }
+  .stat-badge.wrong { background: #fee2e2; color: #991b1b; }
+
+  .controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  .btn-primary { background: var(--primary-light); color: #fff; }
+  .btn-primary:hover { background: var(--primary); }
+  .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+  .btn-outline:hover { background: #f8fafc; }
+  .btn-success { background: #16a34a; color: #fff; }
+  .btn-success:hover { background: #15803d; }
+
+  .container {
+    max-width: 820px;
+    margin: 18px auto;
+    padding: 0 14px;
+  }
+  .mode-banner {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e3a8a;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 0.88rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .q-num {
+    font-weight: 700;
+    color: var(--primary);
+    background: #eff6ff;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .q-text {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+  .options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 600px) {
+    .options { grid-template-columns: 1fr 1fr; }
+  }
+  .opt-btn {
+    text-align: left;
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--primary-light);
+    background: #eff6ff;
+  }
+  .opt-btn.selected {
+    border-color: var(--primary-light);
+    background: #dbeafe;
+    font-weight: 600;
+  }
+  .opt-btn.correct {
+    background: var(--correct-bg) !important;
+    border-color: var(--correct-border) !important;
+    color: var(--correct-text) !important;
+    font-weight: 700;
+  }
+  .opt-btn.wrong {
+    background: var(--wrong-bg) !important;
+    border-color: var(--wrong-border) !important;
+    color: var(--wrong-text) !important;
+    font-weight: 600;
+  }
+  .opt-letter {
+    font-weight: 700;
+    color: var(--primary);
+    min-width: 20px;
+  }
+  .result-modal {
+    display: none;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  }
+  .result-modal h2 { color: var(--primary); margin-bottom: 8px; }
+  .score-big { font-size: 2rem; font-weight: 800; color: #16a34a; margin: 8px 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Electronics Engineering Workshop — Mock Test</h1>
+  <p>MACE Kothamangalam | All 132 Viva Questions (Shuffled MCQ Format)</p>
+</header>
+
+<div class="sticky-bar">
+  <div class="stats">
+    <span class="stat-badge" id="answeredStat">Answered: 0 / 132</span>
+    <span class="stat-badge correct" id="correctStat">Correct: 0</span>
+    <span class="stat-badge wrong" id="wrongStat">Wrong: 0</span>
+  </div>
+  <div class="controls">
+    <button class="btn-outline" id="modeToggleBtn" onclick="toggleMode()">Mode: Instant Feedback</button>
+    <button class="btn-primary" onclick="reshuffleAll()">Shuffle Again</button>
+    <button class="btn-success" onclick="submitExam()">Submit &amp; Score</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="result-modal" id="resultBox">
+    <h2>Mock Test Scorecard</h2>
+    <div class="score-big" id="finalScoreText">0 / 132 (0%)</div>
+    <p id="finalDetailText" style="color:#475569; margin-bottom:12px;"></p>
+    <button class="btn-outline" onclick="filterWrong()">Show Only Wrong / Unanswered</button>
+    <button class="btn-primary" onclick="showAll()">Show All 132 Questions</button>
+  </div>
+
+  <div class="mode-banner">
+    <span id="modeDesc"><strong>Instant Feedback Mode:</strong> Click any option to immediately see if it is right or wrong.</span>
+    <button class="btn-outline" style="padding:4px 10px; font-size:0.8rem;" onclick="resetTest()">Reset Answers</button>
+  </div>
+
+  <div id="quizContainer"></div>
+</div>
+
+<script>
+const rawQuestions = [{"orig_no": 27, "q": "A cable that transmits data as pulses of light through glass or plastic strands is a _______ cable.", "options": ["Coaxial", "UTP", "STP", "Fiber Optic"], "answer": 3}, {"orig_no": 50, "q": "In a new LED, the _______ lead is the Anode (+) and the _______ lead is the Cathode (-).", "options": ["Shorter, Longer", "Longer, Shorter", "Thicker, Thinner", "Left, Right"], "answer": 1}, {"orig_no": 98, "q": "When testing a good PN junction diode in forward bias using a digital multimeter in diode mode, it displays a voltage drop of approximately _______ V (for Silicon).", "options": ["0.5V - 0.7V", "1.5V - 2.0V", "0.0V", "5.0V"], "answer": 0}, {"orig_no": 48, "q": "An LED emits light when it is _______ biased.", "options": ["Reverse", "Forward", "Unbiased", "Zero"], "answer": 1}, {"orig_no": 107, "q": "In a good JFET, the channel between Drain and Source conducts in _______ directions.", "options": ["Neither", "Only forward", "Only reverse", "Both"], "answer": 3}, {"orig_no": 22, "q": "In capacitor code '222J', the letter 'J' represents a tolerance of _______.", "options": ["±2%", "±10%", "±5%", "±20%"], "answer": 2}, {"orig_no": 2, "q": "Components that do not require an external power source to operate and cannot amplify signals are called _______ components.", "options": ["Digital", "Active", "Passive", "Linear"], "answer": 2}, {"orig_no": 104, "q": "In a healthy BJT, the resistance/conduction between Collector and Emitter in both directions should be _______.", "options": ["100 ohms", "Shorted (Zero ohms)", "0.7V", "Open (No conduction)"], "answer": 3}, {"orig_no": 32, "q": "VGA stands for _______.", "options": ["Virtual Graphics Array", "Video Graphics Array", "Video Gain Amplifier", "Visual Graphics Adapter"], "answer": 1}, {"orig_no": 73, "q": "In LTspice, every simulation circuit must contain a _______ reference node (shortcut G).", "options": ["VCC", "Ground (GND)", "Resistor", "Probe"], "answer": 1}, {"orig_no": 10, "q": "In a 4-band resistor color code, the fourth band indicates _______.", "options": ["Significant digit", "Tolerance", "Voltage rating", "Multiplier"], "answer": 1}, {"orig_no": 17, "q": "A capacitor blocks _______ current and allows _______ current to pass through.", "options": ["Reverse, Forward", "AC, DC", "High, Low", "DC, AC"], "answer": 3}, {"orig_no": 123, "q": "The rectifier configuration used in Experiment 6 (with a 9-0-9V transformer and two 1N4001 diodes) is a _______ rectifier.", "options": ["Half-wave", "Bridge", "Full-wave (Center-tapped)", "Voltage doubler"], "answer": 2}, {"orig_no": 40, "q": "A safety device containing a thin wire that melts and opens the circuit during excessive current flow is a _______.", "options": ["Zener diode", "Fuse", "Relay", "Varistor"], "answer": 1}, {"orig_no": 88, "q": "The formula relating frequency (f) and time period (T) of a waveform is _______.", "options": ["f = T / 2", "f = 2πT", "f = √T", "f = 1 / T"], "answer": 3}, {"orig_no": 8, "q": "In a 4-band resistor color code, the first two bands represent _______.", "options": ["Temperature coefficient", "Multiplier", "Tolerance", "Significant digits"], "answer": 3}, {"orig_no": 91, "q": "The button on a DSO that automatically adjusts vertical and horizontal scales to display a stable waveform is _______.", "options": ["RUN/STOP", "TRIGGER", "MEASURE", "AUTOSET"], "answer": 3}, {"orig_no": 31, "q": "The standard 3.5 mm audio headphone jack is also known as a _______ connector.", "options": ["TRS (Tip-Ring-Sleeve)", "RJ45", "RCA", "BNC"], "answer": 0}, {"orig_no": 64, "q": "CRT stands for _______ and LCD stands for _______.", "options": ["Cathode Ray Tube, Liquid Crystal Display", "Cathode Resistance Tester, Linear Circuit Design", "Charge Relay Terminal, Logic Control Device", "Current Ratio Transformer, Light Control Diode"], "answer": 0}, {"orig_no": 52, "q": "In a BJT symbol, the arrow is always placed on the _______ terminal to show the direction of conventional current.", "options": ["Gate", "Emitter", "Collector", "Base"], "answer": 1}, {"orig_no": 57, "q": "In American transistor coding (e.g., 2N3055), the prefix '2N' denotes a device with _______ junctions (Transistor).", "options": ["Two", "Four", "One", "Three"], "answer": 0}, {"orig_no": 112, "q": "The central groove separating the upper and lower halves of a breadboard is designed to mount _______ packages.", "options": ["DIP (Dual In-line Package) ICs", "SMD resistors", "TO-220 transistors", "Electrolytic capacitors"], "answer": 0}, {"orig_no": 51, "q": "The three terminals of a Bipolar Junction Transistor (BJT) are Emitter, Base, and _______.", "options": ["Drain", "Gate", "Source", "Collector"], "answer": 3}, {"orig_no": 33, "q": "DVI stands for _______.", "options": ["Digital Video Integration", "Dual Visual Interface", "Direct Video Input", "Digital Visual Interface"], "answer": 3}, {"orig_no": 102, "q": "In an NPN transistor, the Base terminal acts as the common _______ when tested with a multimeter.", "options": ["Collector", "Anode (Positive)", "Ground", "Cathode (Negative)"], "answer": 1}, {"orig_no": 60, "q": "An electro-mechanical switch operated by an electromagnet to control a high-power circuit using a low-power signal is a _______.", "options": ["Transformer", "Potentiometer", "Thyristor", "Relay"], "answer": 3}, {"orig_no": 56, "q": "In European transistor coding, the second letter 'C' indicates an _______ frequency low-power transistor.", "options": ["Intermediate", "Ultra-high", "Audio", "Radio"], "answer": 2}, {"orig_no": 19, "q": "If an electrolytic capacitor is connected with reverse polarity, the dielectric breaks down and the capacitor may _______.", "options": ["Recharge faster", "Act as a resistor", "Explode / Fail", "Double its capacitance"], "answer": 2}, {"orig_no": 131, "q": "After etching is completed, the permanent marker ink on the copper tracks is removed using _______.", "options": ["Thinner / Acetone (or Scrubber)", "Water", "Flux", "Ferric Chloride"], "answer": 0}, {"orig_no": 82, "q": "In a Regulated DC Power Supply, the _______ converts high voltage AC mains into low voltage AC.", "options": ["Zener Diode", "Step-down Transformer", "Filter", "Rectifier"], "answer": 1}, {"orig_no": 75, "q": "An electronic measuring instrument that combines a voltmeter, ammeter, and ohmmeter in one unit is a _______.", "options": ["Function Generator", "Oscilloscope", "Multimeter", "Tachometer"], "answer": 2}, {"orig_no": 108, "q": "Before testing a capacitor with an ohmmeter, it must be completely _______ to avoid damaging the meter.", "options": ["Charged", "Heated", "Discharged", "Reverse biased"], "answer": 2}, {"orig_no": 37, "q": "The 8-pin modular connector used for Ethernet networking cables is _______.", "options": ["SMA", "RJ11", "TRS", "RJ45"], "answer": 3}, {"orig_no": 3, "q": "Components that rely on an external power source and can control or amplify electrical signals are called _______ components.", "options": ["Active", "Resistive", "Passive", "Reactive"], "answer": 0}, {"orig_no": 68, "q": "SPICE stands for _______.", "options": ["Standard Protocol for Industrial Circuit Engineering", "Simulation Program with Integrated Circuit Emphasis", "System Program for Integrated Component Evaluation", "Signal Processing in Circuit Environments"], "answer": 1}, {"orig_no": 110, "q": "On a standard breadboard, the top and bottom power rails are connected _______ along the length of the board.", "options": ["Diagonally", "Vertically", "In a matrix", "Horizontally"], "answer": 3}, {"orig_no": 97, "q": "If a resistor shows infinite resistance (OL) in both directions on a multimeter, the resistor is _______.", "options": ["Shorted", "Over-rated", "Open (Faulty)", "Healthy"], "answer": 2}, {"orig_no": 15, "q": "The color code digit for Violet is _______ and for Grey is _______.", "options": ["8, 9", "5, 6", "7, 8", "6, 7"], "answer": 2}, {"orig_no": 93, "q": "The typical wattage rating of a soldering iron used for delicate electronic PCB work is _______ W.", "options": ["5W to 10W", "15W to 35W (or 25W)", "200W to 300W", "100W to 150W"], "answer": 1}, {"orig_no": 53, "q": "A BJT is a _______ controlled device, whereas an FET is a _______ controlled device.", "options": ["Frequency, Phase", "Current, Voltage", "Voltage, Current", "Power, Resistance"], "answer": 1}, {"orig_no": 109, "q": "A reusable solderless construction base used for prototyping temporary electronic circuits is a _______.", "options": ["Copper clad board", "Stripboard", "General purpose PCB", "Breadboard"], "answer": 3}, {"orig_no": 62, "q": "A quartz crystal oscillator works on the principle of the _______ effect.", "options": ["Photoelectric", "Seebeck", "Hall", "Piezoelectric"], "answer": 3}, {"orig_no": 85, "q": "CRO stands for _______.", "options": ["Current Regulated Oscillator", "Circuit Resistance Ohmmeter", "Cathode Rectifier Output", "Cathode Ray Oscilloscope"], "answer": 3}, {"orig_no": 83, "q": "In a power supply, the _______ converts AC into pulsating DC, and the _______ removes AC ripples.", "options": ["Rectifier, Filter", "Transformer, Regulator", "Filter, Rectifier", "Regulator, Transformer"], "answer": 0}, {"orig_no": 35, "q": "In RCA audio cables, the _______ plug carries the right audio channel and the _______ plug carries the left channel.", "options": ["White, Yellow", "Red, White (or Black)", "Green, Blue", "Yellow, Red"], "answer": 1}, {"orig_no": 101, "q": "A bipolar transistor can be tested using a multimeter by treating it as two back-to-back connected _______.", "options": ["Resistors", "Diodes", "Inductors", "Capacitors"], "answer": 1}, {"orig_no": 61, "q": "The three switch contact terminals of a standard SPDT relay are COM, NO, and _______.", "options": ["NC (Normally Closed)", "VCC (Supply)", "GND (Ground)", "EN (Enable)"], "answer": 0}, {"orig_no": 39, "q": "Single-wire electrical connectors used to join wires to equipment like function generators and power supplies are _______ connectors.", "options": ["Banana", "Coaxial", "Berg", "Molex"], "answer": 0}, {"orig_no": 117, "q": "Coating the tip of a heated soldering iron with a thin layer of solder to improve heat transfer and prevent oxidation is called _______.", "options": ["Fluxing", "Desoldering", "Tinning", "Etching"], "answer": 2}, {"orig_no": 42, "q": "The typical knee (cut-in) voltage for a Silicon diode is _______ V and for a Germanium diode is _______ V.", "options": ["5.0, 3.3", "1.2, 0.5", "0.7, 0.3", "0.3, 0.7"], "answer": 2}, {"orig_no": 96, "q": "A small pincer-like tool used for picking up and holding tiny electronic components is called _______.", "options": ["Side cutter", "Crimper", "Tweezers", "Spanner"], "answer": 2}, {"orig_no": 106, "q": "In an N-channel JFET (like BFW10), the Gate-to-Source and Gate-to-Drain junctions conduct when the _______ probe is connected to the Gate.", "options": ["Negative (Black)", "Positive (Red)", "Ground", "Neutral"], "answer": 1}, {"orig_no": 129, "q": "The chemical solution commonly used for etching copper PCBs in the lab is _______.", "options": ["Hydrochloric Acid (HCl)", "Copper Sulfate (CuSO4)", "Sodium Hydroxide (NaOH)", "Ferric Chloride (FeCl3)"], "answer": 3}, {"orig_no": 43, "q": "In diode numbering '1N4007', the prefix '1N' indicates a _______ junction semiconductor device.", "options": ["Four", "Three", "Single (PN)", "Two"], "answer": 2}, {"orig_no": 89, "q": "DSO stands for _______.", "options": ["Dual Supply Output", "Digital Storage Oscilloscope", "Digital System Ohmmeter", "Direct Signal Oscillator"], "answer": 1}, {"orig_no": 23, "q": "An electrical device that transfers energy between two or more circuits through electromagnetic induction is a _______.", "options": ["Transistor", "Transformer", "Rectifier", "Capacitor"], "answer": 1}, {"orig_no": 80, "q": "The _______ probe of a multimeter is always plugged into the COM jack.", "options": ["Green", "Yellow", "Red (Positive)", "Black (Negative)"], "answer": 3}, {"orig_no": 67, "q": "BIS stands for _______ and IEEE stands for _______.", "options": ["Bureau of Integrated Systems, Institute of Embedded Electronics", "Board of Industrial Safety, Indian Electronic Engineering Establishment", "Bureau of Indian Standards, Institute of Electrical and Electronics Engineers", "Basic Instrumentation System, International Energy Efficiency Exam"], "answer": 2}, {"orig_no": 24, "q": "A transformer works only on _______ supply and cannot operate on DC.", "options": ["AC", "Pulsating DC", "Static", "DC"], "answer": 0}, {"orig_no": 103, "q": "In a PNP transistor, the Base terminal acts as the common _______ when tested with a multimeter.", "options": ["Cathode (Negative)", "Neutral", "Emitter", "Anode (Positive)"], "answer": 0}, {"orig_no": 41, "q": "A two-terminal semiconductor device that allows current to flow in only one direction is a _______.", "options": ["JFET", "PN Junction Diode", "BJT", "Potentiometer"], "answer": 1}, {"orig_no": 66, "q": "EDA stands for _______.", "options": ["Embedded Data Acquisition", "Electronic Circuit Assembly", "Electrical Device Analysis", "Electronic Design Automation"], "answer": 3}, {"orig_no": 127, "q": "During PCB fabrication, the circuit layout is drawn on the copper clad board using an acid-resistant _______.", "options": ["Pencil", "Highlighter", "Chalk", "Permanent marker"], "answer": 3}, {"orig_no": 77, "q": "While measuring resistance with a multimeter, the circuit power must be turned _______.", "options": ["To AC mode", "ON", "OFF", "To maximum"], "answer": 2}, {"orig_no": 86, "q": "The heart of a CRO is the _______.", "options": ["Microcontroller", "Step-down Transformer", "Bridge Rectifier", "Cathode Ray Tube (CRT)"], "answer": 3}, {"orig_no": 79, "q": "To measure voltage, the multimeter must always be connected in _______ across the component.", "options": ["Open loop", "Series", "Parallel", "Cascade"], "answer": 2}, {"orig_no": 100, "q": "If a diode shows zero resistance (or 0.00V) in both forward and reverse directions, the diode is _______.", "options": ["Open", "Shorted", "Reverse biased", "Healthy"], "answer": 1}, {"orig_no": 74, "q": "Examples of open-source diagramming/EDA tools mentioned in the syllabus are Dia, XCircuit, and _______.", "options": ["MATLAB", "LTspice", "Proteus", "AutoCAD"], "answer": 1}, {"orig_no": 113, "q": "The process of joining two metal surfaces by melting a filler metal (solder) with a melting point below 450°C is called _______.", "options": ["Brazing", "Soldering", "Etching", "Welding"], "answer": 1}, {"orig_no": 81, "q": "An instrument used to generate sine, square, and triangular waveforms of variable frequency and amplitude is a _______.", "options": ["CRO", "Spectrum Analyzer", "Regulated Power Supply", "Function Generator"], "answer": 3}, {"orig_no": 9, "q": "In a 4-band resistor color code, the third band represents the _______.", "options": ["Power rating", "Multiplier", "Significant digit", "Tolerance"], "answer": 1}, {"orig_no": 25, "q": "IFT stands for _______.", "options": ["Integrated Frequency Tuner", "Internal Field Transistor", "Intermediate Frequency Transformer", "Induced Flux Terminal"], "answer": 2}, {"orig_no": 47, "q": "LED stands for _______.", "options": ["Linear Electronic Device", "Light Emitting Diode", "Low Energy Diode", "Light Energy Detector"], "answer": 1}, {"orig_no": 38, "q": "BNC stands for _______.", "options": ["Baseband Network Cable", "Binary Network Connector", "Balanced Node Coupler", "Bayonet Neill-Concelman"], "answer": 3}, {"orig_no": 130, "q": "The diameter of the drill bit specified in the manual for drilling component holes on the PCB is _______.", "options": ["2.0 mm", "0.2 mm", "0.8 mm", "1.5 mm"], "answer": 2}, {"orig_no": 11, "q": "In a 5-band resistor color code, the first _______ bands represent significant digits.", "options": ["Five", "Two", "Three", "Four"], "answer": 2}, {"orig_no": 124, "q": "The capacitor value used in the filter stage of the Experiment 6 power supply is _______.", "options": ["330 µF / 16V", "10 µF / 16V", "1000 µF / 50V", "100 µF / 25V"], "answer": 0}, {"orig_no": 16, "q": "A passive component that stores electrical energy in an electrostatic field is called a _______.", "options": ["Inductor", "Capacitor", "Resistor", "Transformer"], "answer": 1}, {"orig_no": 69, "q": "The circuit simulated in Experiment 2 using two BC547B transistors is an _______.", "options": ["Monostable Multivibrator", "Bistable Multivibrator", "Schmitt Trigger", "Astable Multivibrator"], "answer": 3}, {"orig_no": 59, "q": "Linear ICs process _______ signals, while Digital ICs operate on _______ levels (0 and 1).", "options": ["DC, AC", "High, Low", "Binary, Analog", "Analog, Binary"], "answer": 3}, {"orig_no": 6, "q": "A three-terminal variable resistor used as a potential divider is called a _______.", "options": ["Rheostat", "Thermistor", "Potentiometer", "Varistor"], "answer": 2}, {"orig_no": 34, "q": "In standard color-coded RCA cables, the _______ plug is used for composite video.", "options": ["Black", "Yellow", "Red", "White"], "answer": 1}, {"orig_no": 111, "q": "In the middle terminal strips of a breadboard, groups of five holes are connected _______ in columns.", "options": ["Horizontally", "Randomly", "Vertically", "Diagonally"], "answer": 2}, {"orig_no": 45, "q": "A heavily doped diode designed to operate in the reverse breakdown region for voltage regulation is a _______ diode.", "options": ["Tunnel", "Varactor", "Schottky", "Zener"], "answer": 3}, {"orig_no": 46, "q": "A _______ diode (e.g., OA79) is used as a detector in AM radio receivers.", "options": ["Photodiode", "LED", "Point contact / Signal", "Zener"], "answer": 2}, {"orig_no": 13, "q": "The tolerance value represented by a Silver band in a resistor is _______.", "options": ["±2%", "±10%", "±20%", "±5%"], "answer": 1}, {"orig_no": 49, "q": "Unlike ordinary diodes made of Silicon or Germanium, LEDs are made from compounds like _______ or GaAsP.", "options": ["Gallium Arsenide (GaAs)", "Copper Sulfide", "Indium Oxide", "Silicon Carbide"], "answer": 0}, {"orig_no": 122, "q": "In the Experiment 6 power supply circuit, the transformer steps down 230V AC to _______ V center-tapped AC.", "options": ["12-0-12", "9-0-9", "6-0-6", "15-0-15"], "answer": 1}, {"orig_no": 125, "q": "The Zener diode used as a voltage regulator in Experiment 6 is _______ which provides a regulated output of _______ V.", "options": ["1N4007, 5.0", "BZ 5.1, 5.1", "SZ 6.8, 6.8", "SZ 12, 12"], "answer": 2}, {"orig_no": 94, "q": "A vacuum-operated tool used to suck molten solder away from a joint during component removal is a _______.", "options": ["Wire stripper", "Flux pen", "De-soldering pump (Solder sucker)", "Crimping tool"], "answer": 2}, {"orig_no": 114, "q": "A chemical cleaning agent used during soldering to remove oxides and prevent re-oxidation of metal surfaces is called _______.", "options": ["Acetone", "Rosin core", "Flux", "Ferric chloride"], "answer": 2}, {"orig_no": 20, "q": "In capacitor code '104', the capacitance value in microfarads is _______.", "options": ["1.0 µF", "0.1 µF", "0.01 µF", "10 µF"], "answer": 1}, {"orig_no": 99, "q": "When testing a good diode in reverse bias, a digital multimeter displays _______.", "options": ["-0.7V", "0.7V", "OL (Open Loop / 1)", "0.00V"], "answer": 2}, {"orig_no": 44, "q": "The Peak Inverse Voltage (PIV) rating of a 1N4001 diode is _______ V and of a 1N4007 diode is _______ V.", "options": ["50, 1000", "100, 400", "1000, 50", "12, 230"], "answer": 0}, {"orig_no": 118, "q": "Excessive solder that accidentally connects two adjacent PCB tracks is called a _______.", "options": ["Pad", "Via", "Cold joint", "Solder bridge"], "answer": 3}, {"orig_no": 105, "q": "Between the Base-Emitter junction and Base-Collector junction of a transistor, the _______ junction has slightly higher forward voltage drop due to heavier doping.", "options": ["Base-Emitter", "Base-Collector", "Collector-Emitter", "Substrate"], "answer": 0}, {"orig_no": 21, "q": "In capacitor code '473K', the letter 'K' represents a tolerance of _______.", "options": ["±20%", "±5%", "±1%", "±10%"], "answer": 3}, {"orig_no": 1, "q": "The SI unit of electrical resistance is _______.", "options": ["Ohm (Ω)", "Siemens (S)", "Henry (H)", "Farad (F)"], "answer": 0}, {"orig_no": 36, "q": "The modular connector commonly used for telephone lines is _______.", "options": ["BNC", "RJ45", "DB9", "RJ11"], "answer": 3}, {"orig_no": 119, "q": "PCB stands for _______.", "options": ["Printed Circuit Board", "Primary Control Bus", "Parallel Connection Board", "Power Circuit Base"], "answer": 0}, {"orig_no": 128, "q": "The chemical process of removing unwanted copper from the PCB using an acid/salt solution is called _______.", "options": ["Tinning", "Etching", "Drilling", "Soldering"], "answer": 1}, {"orig_no": 132, "q": "The copper clad sheet base material is usually made of phenolic paper or glass epoxy such as _______.", "options": ["PVC", "FR-4", "Teflon", "Bakelite"], "answer": 1}, {"orig_no": 54, "q": "The three terminals of a Field Effect Transistor (FET) are Source, Drain, and _______.", "options": ["Collector", "Base", "Gate", "Emitter"], "answer": 2}, {"orig_no": 121, "q": "The four main blocks of a Fixed Voltage Power Supply are Transformer, Rectifier, Filter, and _______.", "options": ["Amplifier", "Modulator", "Oscillator", "Voltage Regulator"], "answer": 3}, {"orig_no": 90, "q": "In a DSO, an _______ converts the analog input signal into digital form before storing it in memory.", "options": ["PLL", "ADC (Analog-to-Digital Converter)", "DAC (Digital-to-Analog Converter)", "OP-AMP"], "answer": 1}, {"orig_no": 84, "q": "A power supply that provides both positive and negative voltages with respect to a common ground (e.g., +15V, 0V, -15V) is a _______ supply.", "options": ["Dual", "Single", "Switching", "Unregulated"], "answer": 0}, {"orig_no": 92, "q": "Standard electronic solder wire is an alloy of _______% Tin (Sn) and _______% Lead (Pb).", "options": ["70, 30", "40, 60", "50, 50", "60, 40"], "answer": 3}, {"orig_no": 26, "q": "A cable consisting of a central copper conductor surrounded by an insulator, braided shield, and outer jacket is a _______ cable.", "options": ["Coaxial", "Twisted pair", "Ribbon", "Fiber optic"], "answer": 0}, {"orig_no": 72, "q": "In LTspice, the _______ tool (shortcut F3) is used to connect multiple electronic components together.", "options": ["Wire", "Label", "Component", "Ground"], "answer": 0}, {"orig_no": 116, "q": "A good, reliable solder joint should appear shiny, smooth, and _______ shaped.", "options": ["Flat", "Irregular", "Concave (Volcano)", "Convex (Ball)"], "answer": 2}, {"orig_no": 78, "q": "To measure current, the multimeter must always be connected in _______ with the load.", "options": ["Parallel", "Series", "Shunt", "Bridge"], "answer": 1}, {"orig_no": 65, "q": "A passive heat exchanger (usually made of aluminum) attached to power transistors or ICs to dissipate heat is a _______.", "options": ["Insulator pad", "Heat sink", "Thermal paste", "Cooling fan"], "answer": 1}, {"orig_no": 30, "q": "USB stands for _______.", "options": ["United Serial Base", "Universal Serial Bus", "Uniform System Bus", "Universal Signal Bridge"], "answer": 1}, {"orig_no": 28, "q": "UTP stands for _______ Twisted Pair cable.", "options": ["Unshielded", "Universal", "Uniform", "Unidirectional"], "answer": 0}, {"orig_no": 120, "q": "A _______ PCB has conductive copper tracks on only one side of the insulating substrate.", "options": ["Single-sided", "Multi-layer", "Double-sided", "Flexible"], "answer": 0}, {"orig_no": 4, "q": "Resistors made by winding resistive wire (such as Nichrome or Manganin) on an insulating core are called _______ resistors.", "options": ["Wire-wound", "SMD", "Metal oxide", "Carbon film"], "answer": 0}, {"orig_no": 5, "q": "Wire-wound resistors are generally used in _______ wattage and low resistance applications.", "options": ["Micro", "High", "Zero", "Low"], "answer": 1}, {"orig_no": 55, "q": "In European transistor coding (e.g., BC547, BF194), the first letter 'B' denotes _______ semiconductor material.", "options": ["Silicon", "Germanium", "Carbon", "Gallium Arsenide"], "answer": 0}, {"orig_no": 76, "q": "An analog multimeter uses a _______ coil meter movement with a pointer, whereas a DMM uses an _______ display.", "options": ["Induction, LED", "Fixed, CRT", "Static, OLED", "Moving, LCD (Digital)"], "answer": 3}, {"orig_no": 12, "q": "The tolerance value represented by a Gold band in a resistor is _______.", "options": ["±20%", "±1%", "±5%", "±10%"], "answer": 2}, {"orig_no": 70, "q": "An astable multivibrator has _______ stable states and generates a continuous _______ wave output.", "options": ["One, Sine", "Two, Triangular", "Zero (No), Sawtooth", "Zero (No), Square"], "answer": 3}, {"orig_no": 115, "q": "A dull, grainy, and weak solder joint caused by insufficient heat or movement during cooling is called a _______ joint.", "options": ["Wet", "Dry (or Cold)", "Concave", "Tinned"], "answer": 1}, {"orig_no": 126, "q": "In a Zener voltage regulator circuit, the series resistor R1 (47 Ω, 2W) is used as a _______ resistor.", "options": ["Feedback", "Current-limiting", "Pull-up", "Bleeder"], "answer": 1}, {"orig_no": 87, "q": "In an oscilloscope, the horizontal axis (X-axis) represents _______ and the vertical axis (Y-axis) represents _______.", "options": ["Time, Voltage", "Current, Frequency", "Voltage, Time", "Phase, Amplitude"], "answer": 0}, {"orig_no": 14, "q": "A resistor with no fourth color band has a default tolerance of _______.", "options": ["±15%", "±5%", "±20%", "±10%"], "answer": 2}, {"orig_no": 95, "q": "A hand tool specifically designed to remove the outer plastic insulation from electrical wires without cutting the conductor is a _______.", "options": ["Tweezers", "Soldering iron", "Nose plier", "Wire stripper"], "answer": 3}, {"orig_no": 18, "q": "A capacitor that uses an oxide film as its dielectric and has positive and negative terminals is an _______ capacitor.", "options": ["Electrolytic", "Polyester", "Mica", "Ceramic"], "answer": 0}, {"orig_no": 58, "q": "An _______ is a miniature semiconductor chip containing thousands or millions of resistors, capacitors, and transistors.", "options": ["Inductor Coil", "Interface Card", "Isolator Core", "Integrated Circuit (IC)"], "answer": 3}, {"orig_no": 63, "q": "A _______ display uses seven individual LED segments labeled 'a' through 'g' to display decimal digits.", "options": ["LCD", "OLED", "Dot-matrix", "Seven-segment"], "answer": 3}, {"orig_no": 71, "q": "In LTspice, the file extension for a schematic file is _______.", "options": [".asc", ".raw", ".net", ".cir"], "answer": 0}, {"orig_no": 7, "q": "A two-terminal variable resistor used to control current in a circuit is called a _______.", "options": ["Rheostat", "Potentiometer", "Trimmer", "Shunt"], "answer": 0}, {"orig_no": 29, "q": "STP stands for _______ Twisted Pair cable.", "options": ["Single", "Standard", "Shielded", "Stranded"], "answer": 2}];
+let questions = JSON.parse(JSON.stringify(rawQuestions));
+let userAnswers = new Array(questions.length).fill(null);
+let instantMode = true;
+let submitted = false;
+let filterMode = 'all';
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+
+  questions.forEach((item, qIdx) => {
+    const chosen = userAnswers[qIdx];
+    const isAnswered = chosen !== null;
+    const isCorrect = chosen === item.answer;
+
+    if (filterMode === 'wrong' && isAnswered && isCorrect) return;
+
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'qcard-' + qIdx;
+
+    let statusTag = `Bank Q#${item.orig_no}`;
+    if (isAnswered && (instantMode || submitted)) {
+      statusTag += isCorrect ? ' • ✅ Correct' : ' • ❌ Wrong';
+    }
+
+    let optionsHtml = '';
+    item.options.forEach((optText, oIdx) => {
+      let cls = 'opt-btn';
+      if (instantMode || submitted) {
+        if (isAnswered || submitted) {
+          if (oIdx === item.answer) cls += ' correct';
+          else if (oIdx === chosen && chosen !== item.answer) cls += ' wrong';
+        }
+      } else {
+        if (oIdx === chosen) cls += ' selected';
+      }
+
+      const disabledAttr = (instantMode && isAnswered) || submitted ? 'disabled' : '';
+      optionsHtml += `<button class="${cls}" ${disabledAttr} onclick="selectOption(${qIdx}, ${oIdx})">
+        <span class="opt-letter">${letters[oIdx]}.</span>
+        <span>${escapeHtml(optText)}</span>
+      </button>`;
+    });
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Question ${qIdx + 1} of 132</span>
+        <span>${statusTag}</span>
+      </div>
+      <div class="q-text">${escapeHtml(item.q)}</div>
+      <div class="options">${optionsHtml}</div>
+    `;
+    container.appendChild(card);
+  });
+
+  updateStats();
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+}
+
+function selectOption(qIdx, oIdx) {
+  if (submitted) return;
+  if (instantMode && userAnswers[qIdx] !== null) return;
+  userAnswers[qIdx] = oIdx;
+  renderQuiz();
+}
+
+function updateStats() {
+  let answered = 0, correct = 0, wrong = 0;
+  questions.forEach((q, idx) => {
+    if (userAnswers[idx] !== null) {
+      answered++;
+      if (userAnswers[idx] === q.answer) correct++;
+      else wrong++;
+    }
+  });
+
+  document.getElementById('answeredStat').textContent = `Answered: ${answered} / 132`;
+  if (instantMode || submitted) {
+    document.getElementById('correctStat').textContent = `Correct: ${correct}`;
+    document.getElementById('wrongStat').textContent = `Wrong: ${wrong}`;
+    document.getElementById('correctStat').style.display = 'inline-block';
+    document.getElementById('wrongStat').style.display = 'inline-block';
+  } else {
+    document.getElementById('correctStat').style.display = 'none';
+    document.getElementById('wrongStat').style.display = 'none';
+  }
+}
+
+function toggleMode() {
+  instantMode = !instantMode;
+  const btn = document.getElementById('modeToggleBtn');
+  const desc = document.getElementById('modeDesc');
+  if (instantMode) {
+    btn.textContent = 'Mode: Instant Feedback';
+    desc.innerHTML = '<strong>Instant Feedback Mode:</strong> Click any option to immediately see if it is right or wrong.';
+  } else {
+    btn.textContent = 'Mode: Exam Mode';
+    desc.innerHTML = '<strong>Exam Mode:</strong> Select options freely and click "Submit & Score" at the end to check results.';
+  }
+  renderQuiz();
+}
+
+function submitExam() {
+  submitted = true;
+  let correct = 0, answered = 0;
+  questions.forEach((q, idx) => {
+    if (userAnswers[idx] !== null) {
+      answered++;
+      if (userAnswers[idx] === q.answer) correct++;
+    }
+  });
+  const pct = ((correct / 132) * 100).toFixed(1);
+  document.getElementById('finalScoreText').textContent = `${correct} / 132 (${pct}%)`;
+  document.getElementById('finalDetailText').textContent = `Attempted: ${answered} | Correct: ${correct} | Wrong: ${answered - correct} | Skipped: ${132 - answered}`;
+  document.getElementById('resultBox').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  renderQuiz();
+}
+
+function resetTest() {
+  userAnswers = new Array(questions.length).fill(null);
+  submitted = false;
+  filterMode = 'all';
+  document.getElementById('resultBox').style.display = 'none';
+  renderQuiz();
+}
+
+function reshuffleAll() {
+  for (let i = questions.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [questions[i], questions[j]] = [questions[j], questions[i]];
+  }
+  questions.forEach(q => {
+    const correctText = q.options[q.answer];
+    for (let i = q.options.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [q.options[i], q.options[j]] = [q.options[j], q.options[i]];
+    }
+    q.answer = q.options.indexOf(correctText);
+  });
+  resetTest();
+}
+
+function filterWrong() {
+  filterMode = 'wrong';
+  renderQuiz();
+}
+
+function showAll() {
+  filterMode = 'all';
+  renderQuiz();
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
